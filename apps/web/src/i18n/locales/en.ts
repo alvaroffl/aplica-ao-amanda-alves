@@ -128,6 +128,7 @@ const en: DeepPartial<Translations> = {
     },
   },
   home: {
+    introSkip: 'Skip animation',
     nav: { label: 'Navigation', clinic: 'The clinic', space: 'The space' },
     backToTop: 'Amanda Alves — back to top',
     enter: 'Enter',

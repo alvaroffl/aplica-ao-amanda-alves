@@ -95,7 +95,14 @@ function MobileMenu() {
  * Cabeçalho do site. Na página inicial começa transparente sobre o mármore e
  * vira vidro jateado ao rolar; nas demais páginas já começa em vidro.
  */
-export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
+export function SiteHeader({
+  transparent = false,
+  hidden = false,
+}: {
+  transparent?: boolean;
+  /** escondido durante a abertura da página inicial */
+  hidden?: boolean;
+}) {
   const { t } = useTranslation();
   const items = useNavItems();
   const [scrolled, setScrolled] = React.useState(false);
@@ -110,7 +117,8 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   return (
     <header
       className={cn(
-        'inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color] duration-500',
+        'inset-x-0 top-0 z-40 transition-[background-color,box-shadow,border-color,opacity] duration-500',
+        hidden && 'pointer-events-none opacity-0',
         transparent ? 'fixed' : 'sticky',
         solid ? 'glass border-x-0 border-t-0' : 'border-b border-transparent',
       )}
@@ -282,11 +290,13 @@ export function SiteFooter() {
 export function SiteLayout({
   children,
   transparentHeader = false,
+  headerHidden = false,
   whatsapp = true,
   mainClassName,
 }: {
   children: React.ReactNode;
   transparentHeader?: boolean;
+  headerHidden?: boolean;
   whatsapp?: boolean;
   mainClassName?: string;
 }) {
@@ -296,7 +306,7 @@ export function SiteLayout({
       <a href="#conteudo" className="skip-link">
         {t('common.skipToContent')}
       </a>
-      <SiteHeader transparent={transparentHeader} />
+      <SiteHeader transparent={transparentHeader} hidden={headerHidden} />
       <main id="conteudo" className={cn('flex-1', mainClassName)}>
         {children}
       </main>

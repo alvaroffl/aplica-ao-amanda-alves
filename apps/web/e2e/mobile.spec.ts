@@ -15,7 +15,7 @@ async function expectNoHorizontalOverflow(page: Page, label: string) {
 test.use({ viewport: { width: 360, height: 780 } });
 
 test('celular de 360 px: páginas da cliente sem rolagem horizontal', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('/?intro=0');
   await expect(page.getByRole('img', { name: 'Amanda Alves', exact: true })).toBeVisible();
   await expectNoHorizontalOverflow(page, 'início');
 
@@ -46,7 +46,7 @@ for (const [label, width, height] of [
 ] as const) {
   test(`${label} (${width} px): páginas principais sem rolagem horizontal`, async ({ page }) => {
     await page.setViewportSize({ width, height });
-    await page.goto('/');
+    await page.goto('/?intro=0');
     await expect(page.getByRole('img', { name: 'Amanda Alves', exact: true })).toBeVisible();
     await expectNoHorizontalOverflow(page, `${label}: início`);
     await page.goto(`/${SLUG}`);

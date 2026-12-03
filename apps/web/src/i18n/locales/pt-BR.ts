@@ -763,6 +763,7 @@ const ptBR = {
     },
   },
   home: {
+    introSkip: 'Pular animação',
     nav: { label: 'Navegação', clinic: 'A clínica', space: 'O espaço' },
     backToTop: 'Amanda Alves — voltar ao início',
     enter: 'Entrar',
