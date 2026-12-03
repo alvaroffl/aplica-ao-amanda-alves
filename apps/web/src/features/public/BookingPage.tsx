@@ -5,6 +5,7 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
+import { CLINIC } from '@/brand/clinic';
 import { ArchFrame } from '@/components/brand/ArchFrame';
 import { SpacePhoto } from '@/components/brand/SpaceGallery';
 import { ErrorState, EmptyState } from '@/components/common/States';
@@ -17,6 +18,7 @@ const StepDetails = React.lazy(() =>
   import('./StepDetails').then((m) => ({ default: m.StepDetails })),
 );
 import { ApiError } from '@/lib/api';
+import { usePageMeta } from '@/lib/seo';
 import { newIdempotencyKey } from '@/lib/utils';
 import { createBooking, usePublicBusiness } from './api';
 import { BookingProgress, type ProgressStep } from './BookingProgress';
@@ -38,13 +40,13 @@ const P = {
 const ANY = 'qualquer';
 
 export function BookingPage() {
-  const { slug, unitSlug } = useParams();
+  const params = useParams();
+  // /agendar é o endereço do site; /:slug continua valendo para links antigos
+  const slug = params.slug ?? CLINIC.slug;
+  const { unitSlug } = params;
   const { t } = useTranslation();
   const query = usePublicBusiness(slug);
-
-  React.useEffect(() => {
-    if (query.data) document.title = `${query.data.business.name} — ${t('booking.pageTitle')}`;
-  }, [query.data, t]);
+  usePageMeta({ title: t('booking.pageTitle'), description: t('site.meta.book') });
 
   if (query.isPending) {
     return (
@@ -357,7 +359,7 @@ function BookingFlow({ data, unitSlug }: { data: PublicBusiness; unitSlug?: stri
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-3">
+          <div className="sticky top-28 space-y-3">
             {service ? (
               <BookingSummary
                 service={service}

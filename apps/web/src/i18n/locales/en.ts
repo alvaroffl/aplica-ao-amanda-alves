@@ -76,6 +76,57 @@ const en: DeepPartial<Translations> = {
     refunded: 'Deposit refunded',
   },
   periods: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' },
+  site: {
+    nav: {
+      label: 'Main menu',
+      open: 'Open menu',
+      description: 'Pages of the Amanda Alves website',
+      home: 'Home',
+      clinic: 'The clinic',
+      procedures: 'Procedures',
+      space: 'The space',
+      contact: 'Contact',
+    },
+    breadcrumb: 'You are here',
+    footer: { pages: 'Pages' },
+    more: {
+      clinic: 'Meet the clinic',
+      space: 'See the space',
+      details: 'See details',
+      procedureAria: 'See details of {{name}}',
+    },
+    clinic: {
+      intro:
+        'Over 10 years devoted to permanent makeup and advanced aesthetics, with natural results in every detail.',
+      whyEyebrow: 'What sets us apart',
+      whyTitle: 'Why choose Amanda Alves',
+    },
+    procedures: {
+      intro:
+        'Permanent makeup and advanced aesthetics with personalized mapping. Choose a procedure and book online, or start with the free consultation.',
+      index: 'Go to procedure',
+      highlights: 'Highlights',
+      pricesNote:
+        'Prices, duration and deposit for each procedure are shown when you book. Not sure? The free consultation will point you to the right treatment.',
+    },
+    contact: {
+      intro:
+        'Reach the clinic on WhatsApp, e-mail or Instagram, or book your appointment online right now.',
+      channels: 'Contact channels',
+      email: 'E-mail',
+    },
+    meta: {
+      home: 'Amanda Alves | Advanced Aesthetics. Eyebrow and lip permanent makeup, scar camouflage, laser removal and skin protocols. Book your free consultation online.',
+      clinic:
+        'Meet Amanda Alves: over 10 years and 20,000+ permanent makeup procedures, focused on natural results.',
+      procedures:
+        'Eyebrow and lip permanent makeup, scar camouflage, laser removal and exclusive skin protocols. Book online.',
+      space: 'Discover the Amanda Alves clinic: marble, warm light and cherry blossoms.',
+      contact:
+        'WhatsApp, e-mail, Instagram and opening hours of Amanda Alves | Advanced Aesthetics.',
+      book: 'Book your procedure or free consultation online at Amanda Alves, with a deposit via Pix or card.',
+    },
+  },
   home: {
     nav: { label: 'Navigation', clinic: 'The clinic', space: 'The space' },
     backToTop: 'Amanda Alves — back to top',

@@ -1,7 +1,7 @@
 # Pagamentos online
 
 Esta versão de apresentação roda **sempre em modo de teste**: nenhuma cobrança é
-real, e o app avisa isso na etapa de pagamento, na tela do Pix/cartão, no e-mail
+real, e o site avisa isso na etapa de pagamento, na tela do Pix/cartão, no e-mail
 (comprovante) e no painel (selo “Teste”).
 
 ## 1. Escolha do gateway
@@ -71,7 +71,7 @@ página do Mercado Pago (Checkout Pro). Guardamos apenas o resumo
 
 ## 4. Estados
 
-| Pedido | No banco (`payment_status`) | Rótulo no app |
+| Pedido | No banco (`payment_status`) | Rótulo no site |
 | --- | --- | --- |
 | pendente | `pending` | Sinal pendente |
 | pago | `approved` | Sinal pago |
@@ -100,7 +100,7 @@ Reembolso:
 | `MERCADOPAGO_ACCESS_TOKEN` | Access Token (teste ou produção) | **Secreto** — nunca no front-end |
 | `MERCADOPAGO_WEBHOOK_SECRET` | Assinatura secreta do webhook | Painel do Mercado Pago → Webhooks |
 | `FUNCTIONS_PUBLIC_URL` | `https://<ref>.supabase.co/functions/v1` | URL do webhook |
-| `APP_URL` | URL pública do app | Retorno do checkout |
+| `APP_URL` | URL pública do site | Retorno do checkout |
 
 **Front-end** (públicas): `VITE_PAYMENTS_MODE=test` (aviso de teste),
 `VITE_WHATSAPP_CTA`. O fluxo atual (checkout hospedado) **não precisa** da chave

@@ -18,32 +18,58 @@ export const CLINIC = {
     { days: 'Ter – Sex', time: '09h às 20h' },
     { days: 'Sáb', time: '09h às 15h' },
   ],
-  /** famílias de procedimentos, na ordem do site */
+  /**
+   * Famílias de procedimentos, na ordem do site. `details` lista só o que o site
+   * oficial informa (ver docs/referencia-amanda-alves/02-servicos.md).
+   */
   procedures: [
     {
       key: 'sobrancelha',
       title: 'Micro Sobrancelha',
       text: 'Fio a fio e shadow com mapeamento facial personalizado: sobrancelhas naturais todos os dias, sem maquiagem.',
+      details: [
+        'Fio a fio (nanoblading) e shadow',
+        'Mapeamento facial personalizado',
+        'Duração média de 8 a 12 meses, com saída gradual da cor',
+        'Avaliação gratuita',
+      ],
     },
     {
       key: 'labial',
       title: 'Micro Labial',
       text: 'Efeito Lip Tint, aveludado e translúcido: revitalização, neutralização e Hydra Gloss.',
+      details: [
+        'Revitalização: devolve a cor a lábios pálidos',
+        'Neutralização: clareia lábios escuros ou arroxeados',
+        'Hydra Gloss: hidratação com ácido hialurônico e vitaminas',
+      ],
     },
     {
       key: 'camuflagem',
       title: 'Camuflagem de Cicatrizes',
       text: 'Arte e técnica para suavizar o contraste de estrias e cicatrizes, devolvendo a uniformidade da pele.',
+      details: [
+        'Pigmentos de alta fixação que uniformizam o tom ao redor da cicatriz',
+        'Indicada para cicatrizes e estrias',
+        'Materiais esterilizados e normas de biossegurança',
+      ],
     },
     {
       key: 'remocao',
       title: 'Remoção a Laser',
       text: 'Remoção de micropigmentação antiga em poucas sessões.',
+      details: ['Remoção de micropigmentação antiga', 'Poucas sessões'],
     },
     {
       key: 'protocolos',
       title: 'Protocolos Exclusivos',
       text: 'Tratamentos faciais personalizados, mediante avaliação, para rejuvenescimento e qualidade de pele.',
+      details: [
+        'Rejuvenescimento',
+        'Controle de acne',
+        'Hidratação profunda',
+        'Sempre após avaliação personalizada',
+      ],
     },
   ],
   /** fotos reais do salão (public/brand/espaco), na ordem da galeria */
@@ -79,6 +105,19 @@ export const CLINIC = {
       text: 'A avaliação me deixou segura para escolher o procedimento certo. O espaço é lindo e acolhedor.',
     },
   ],
+} as const;
+
+/** Endereços das páginas do site (rotas em app/router.tsx). */
+export const SITE = {
+  home: '/',
+  clinic: '/a-clinica',
+  procedures: '/procedimentos',
+  space: '/o-espaco',
+  contact: '/contato',
+  book: '/agendar',
+  evaluation: '/agendar?servico=avaliacao',
+  privacy: '/privacidade',
+  staff: '/painel',
 } as const;
 
 /** srcset responsivo (AVIF/WebP) das fotos do espaço */

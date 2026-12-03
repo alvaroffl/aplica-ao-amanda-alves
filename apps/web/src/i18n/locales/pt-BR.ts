@@ -711,6 +711,57 @@ const ptBR = {
     whatsappHint: 'Requer a API oficial do WhatsApp configurada no servidor.',
   },
 
+  site: {
+    nav: {
+      label: 'Menu principal',
+      open: 'Abrir menu',
+      description: 'Páginas do site da Amanda Alves',
+      home: 'Início',
+      clinic: 'A clínica',
+      procedures: 'Procedimentos',
+      space: 'O espaço',
+      contact: 'Contato',
+    },
+    breadcrumb: 'Você está em',
+    footer: { pages: 'Páginas' },
+    more: {
+      clinic: 'Conheça a clínica',
+      space: 'Ver o espaço',
+      details: 'Ver detalhes',
+      procedureAria: 'Ver detalhes de {{name}}',
+    },
+    clinic: {
+      intro:
+        'Mais de 10 anos dedicados à micropigmentação e à estética avançada, com naturalidade em cada detalhe.',
+      whyEyebrow: 'Nossos diferenciais',
+      whyTitle: 'Por que escolher a Amanda Alves',
+    },
+    procedures: {
+      intro:
+        'Micropigmentação e estética avançada com mapeamento personalizado. Escolha o procedimento e agende online, ou comece pela avaliação gratuita.',
+      index: 'Ir para o procedimento',
+      highlights: 'Destaques',
+      pricesNote:
+        'Valores, duração e sinal de cada procedimento aparecem na hora de agendar. Na dúvida, a avaliação gratuita indica o tratamento ideal para você.',
+    },
+    contact: {
+      intro:
+        'Fale com a clínica pelo WhatsApp, e-mail ou Instagram, ou agende o seu horário online agora mesmo.',
+      channels: 'Canais de atendimento',
+      email: 'E-mail',
+    },
+    meta: {
+      home: 'Amanda Alves | Estética Avançada. Micropigmentação de sobrancelhas e lábios, camuflagem de cicatrizes, remoção a laser e protocolos de pele. Agende online sua avaliação gratuita.',
+      clinic:
+        'Conheça Amanda Alves: mais de 10 anos e +20 mil procedimentos em micropigmentação, com foco em naturalidade.',
+      procedures:
+        'Micro sobrancelha, micro labial, camuflagem de cicatrizes, remoção a laser e protocolos exclusivos de pele. Agende online.',
+      space: 'Conheça o espaço da clínica Amanda Alves: mármore, luz quente e flores de cerejeira.',
+      contact:
+        'WhatsApp, e-mail, Instagram e horário de atendimento da clínica Amanda Alves | Estética Avançada.',
+      book: 'Agende online seu procedimento ou avaliação gratuita na clínica Amanda Alves, com sinal por Pix ou cartão.',
+    },
+  },
   home: {
     nav: { label: 'Navegação', clinic: 'A clínica', space: 'O espaço' },
     backToTop: 'Amanda Alves — voltar ao início',
@@ -842,7 +893,7 @@ const ptBR = {
     title: 'Política de privacidade',
     version: 'Versão {{version}}',
     intro:
-      'Esta política explica como a Clínica Amanda Alves (Amanda Alves PMU) trata os dados pessoais de quem agenda por este app, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). A clínica é a controladora dos seus dados.',
+      'Esta política explica como a Clínica Amanda Alves (Amanda Alves PMU) trata os dados pessoais de quem agenda por este site, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018). A clínica é a controladora dos seus dados.',
     data: {
       title: 'Quais dados coletamos',
       text: 'Nome, e-mail, WhatsApp, observações que você escrever, os agendamentos feitos e, quando houver sinal, o status do pagamento. Os dados do cartão ficam com o provedor de pagamento (Mercado Pago), nunca conosco.',

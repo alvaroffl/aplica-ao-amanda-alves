@@ -4,3 +4,5 @@ Disallow: /painel
 Disallow: /r/
 Disallow: /entrar
 Disallow: /cadastro
+Disallow: /recuperar-senha
+Disallow: /redefinir-senha

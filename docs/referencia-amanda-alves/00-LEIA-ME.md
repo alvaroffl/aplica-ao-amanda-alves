@@ -1,17 +1,17 @@
 # Referência — Clínica Amanda Alves
 
-Fonte única de verdade para **design, conteúdo e regras** do **app exclusivo**
+Fonte única de verdade para **design, conteúdo e regras** do **site exclusivo**
 da clínica Amanda Alves | Estética Avançada (micropigmentação e estética
-avançada). O app usa a marca, a logo, as cores e as fontes da clínica. Toda
+avançada). O site usa a marca, a logo, as cores e as fontes da clínica. Toda
 tarefa de produto deve consultar estes arquivos antes de criar telas, textos ou
 regras.
 
 **Site oficial (referência de identidade e conteúdo):** <https://www.amandaalvespmu.com.br>
 
 > Do site vieram a **logo** (a pedido do responsável pelo projeto, para ser a
-> logo do app), a **paleta**, as **fontes** e os **textos institucionais**. Não
+> logo do site), a **paleta**, as **fontes** e os **textos institucionais**. Não
 > copiamos o código do site nem as **fotos** (galeria e procedimentos): elas só
-> entram no app quando a Amanda autorizar ou enviar os arquivos.
+> entram no site quando a Amanda autorizar ou enviar os arquivos.
 > O site foi lido em 08/11/2026.
 
 ## Índice
@@ -23,7 +23,7 @@ regras.
 | [03-identidade-visual-e-tom.md](03-identidade-visual-e-tom.md) | Estilo, tom de voz, chamadas, paleta e fontes (proposta) |
 | [04-fluxo-de-agendamento.md](04-fluxo-de-agendamento.md) | Fluxo da cliente e regras da agenda |
 | [05-pagamentos.md](05-pagamentos.md) | Gateway, métodos, estados, webhook, testes em sandbox e ida para produção |
-| [06-roteiro-da-apresentacao.md](06-roteiro-da-apresentacao.md) | Roteiro passo a passo para apresentar o app à Amanda, com perguntas prováveis |
+| [06-roteiro-da-apresentacao.md](06-roteiro-da-apresentacao.md) | Roteiro passo a passo para apresentar o site à Amanda, com perguntas prováveis |
 | [07-manual-do-painel.md](07-manual-do-painel.md) | Manual de uso do painel para a Amanda e a equipe |
 | [assets/README.md](assets/README.md) | Arquivos a pedir para a Amanda (logo em vetor, fotos, autorizações) |
 
@@ -46,9 +46,9 @@ Legenda: **[site]** site oficial · **[demo]** dado fictício de demonstração 
 | Política de remarcação/cancelamento (48h / 24h) | [demo] — `is_demo = true` |
 | Faixas de horário cadastradas, bloqueio de exemplo, clientes e reservas | [demo] — `is_demo = true` |
 | Parcelamento em até 3x | [demo] (configuração do negócio, ajustável no painel) |
-| Logo (PNG) e monograma “A” (ícone do app) | [site] — versão vetorial ainda **[confirmar]** |
+| Logo (PNG) e monograma “A” (ícone do site) | [site] — versão vetorial ainda **[confirmar]** |
 | Paleta (creme, dourado, oliva) e fontes (Playfair Display + Outfit) | [site], com ajustes de contraste [técnico] |
-| Formação/credenciais (ex.: biomedicina) | **[confirmar]** — campo opcional vazio; nada aparece no app |
+| Formação/credenciais (ex.: biomedicina) | **[confirmar]** — campo opcional vazio; nada aparece no site |
 | Gateway Mercado Pago e modo de teste | [técnico] ver `05-pagamentos.md` |
 
 ## Como os dados de demonstração estão marcados
@@ -88,7 +88,7 @@ Depois disso, cadastre os serviços, preços, horários e a política oficiais n
 - [ ] **Formação/credenciais** a exibir (ex.: biomedicina) — só publicar após confirmação.
 - [ ] **Parcelamento**: número máximo de parcelas e se os juros ficam com a cliente.
 - [ ] **Logo em vetor** (SVG/PDF) para substituir o PNG extraído do site, e aprovação dos ajustes de cor feitos por acessibilidade.
-- [ ] **Uso das fotos do site** (espaço e procedimentos) no app.
+- [ ] **Uso das fotos do site** (espaço e procedimentos) no site.
 - [ ] **Fotos** do espaço, dos procedimentos e antes/depois **com autorização das clientes**.
 - [ ] **Conta Mercado Pago** da clínica (credenciais de produção, dados bancários, CNPJ/CPF).
 - [ ] **E-mail remetente** (domínio próprio para o Resend) e **número de WhatsApp** oficial (API).

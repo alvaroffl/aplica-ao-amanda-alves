@@ -28,6 +28,35 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Logo Amanda Alves" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <!-- Dados estruturados para o Google (clínica, contatos e horários) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BeautySalon",
+        "name": "Amanda Alves | Estética Avançada",
+        "url": "%SITE_URL%/",
+        "logo": "%SITE_URL%/brand/logo-amanda-alves.png",
+        "image": "%SITE_URL%/brand/og-image.jpg",
+        "telephone": "+55-32-98882-9364",
+        "email": "contato@amandaalvespmu.com.br",
+        "sameAs": ["https://www.instagram.com/amandalves.oficial/"],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday"],
+            "opens": "09:00",
+            "closes": "20:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": "Saturday",
+            "opens": "09:00",
+            "closes": "15:00"
+          }
+        ]
+      }
+    </script>
     <script src="/theme-init.js"></script>
     <!-- Materiais da "recepção" (mármore, cerejeira, logo): baixam junto com o JS,
          em vez de esperar a página montar. São leves (4–16 KB). A logo é usada

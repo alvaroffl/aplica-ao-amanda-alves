@@ -44,6 +44,8 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { ApiError } from '@/lib/api';
 import { cancelByToken, useBookingByToken } from '../public/api';
 import { BookingProgress } from '../public/BookingProgress';
+import { SITE } from '@/brand/clinic';
+import { usePageMeta } from '@/lib/seo';
 import { PublicLayout } from '../public/PublicLayout';
 import { CalendarActions } from './CalendarActions';
 import { PaymentPanel } from './PaymentPanel';
@@ -59,15 +61,13 @@ export function ManageBookingPage() {
   const { t, i18n } = useTranslation();
   const qc = useQueryClient();
   const query = useBookingByToken(token);
+  // link pessoal da cliente: fora dos buscadores
+  usePageMeta({ title: t('manage.pageTitle'), noindex: true });
   const [rescheduling, setRescheduling] = React.useState(false);
   const [reason, setReason] = React.useState('');
   const [cancelling, setCancelling] = React.useState(false);
   const [deleted, setDeleted] = React.useState(false);
   const isNew = params.get('novo') === '1';
-
-  React.useEffect(() => {
-    document.title = t('manage.pageTitle');
-  }, [t]);
 
   if (deleted) {
     return (
@@ -332,7 +332,7 @@ export function ManageBookingPage() {
 
         {(b.status === 'cancelled' || b.status === 'expired') && (
           <Button asChild size="lg" className="w-full">
-            <Link to={`/${b.business.slug}`} viewTransition>
+            <Link to={SITE.book} viewTransition>
               {t('manage.bookAgain')}
             </Link>
           </Button>

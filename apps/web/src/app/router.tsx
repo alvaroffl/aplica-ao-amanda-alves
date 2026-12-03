@@ -4,7 +4,11 @@ import { RouteErrorPage } from '@/components/common/ErrorBoundary';
 import { Spinner } from '@/components/ui/skeleton';
 import i18n from '@/i18n';
 import { BookingPage } from '@/features/public/BookingPage';
+import { ClinicPage } from '@/pages/ClinicPage';
+import { ContactPage } from '@/pages/ContactPage';
 import { HomePage } from '@/pages/HomePage';
+import { ProceduresPage } from '@/pages/ProceduresPage';
+import { SpacePage } from '@/pages/SpacePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 
@@ -74,7 +78,13 @@ const page = (node: ReactNode) => (
 );
 
 const routes: RouteObject[] = [
+  // Páginas do site
   { path: '/', element: <HomePage /> },
+  { path: '/a-clinica', element: <ClinicPage /> },
+  { path: '/procedimentos', element: <ProceduresPage /> },
+  { path: '/o-espaco', element: <SpacePage /> },
+  { path: '/contato', element: <ContactPage /> },
+  { path: '/agendar', element: <BookingPage /> },
   {
     element: page(<AuthRoot />),
     children: [
@@ -109,5 +119,5 @@ const routes: RouteObject[] = [
 ];
 
 // Rota raiz sem caminho: qualquer erro de renderização mostra a tela amigável
-// (no idioma do app) em vez da página padrão do React Router.
+// (no idioma do site) em vez da página padrão do React Router.
 export const router = createBrowserRouter([{ errorElement: <RouteErrorPage />, children: routes }]);

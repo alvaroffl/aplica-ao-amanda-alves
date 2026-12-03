@@ -1,6 +1,6 @@
 # Manual do painel (para a Amanda e a equipe)
 
-Acesse **`/entrar`** no endereço do app. A equipe entra por **convite**: a
+Acesse **`/entrar`** no endereço do site. A equipe entra por **convite**: a
 administradora convida o e-mail em **Equipe**, a pessoa abre o link recebido e
 cria o acesso.
 
@@ -14,7 +14,7 @@ cria o acesso.
 
 - Visões **Dia, Semana, Mês e Lista**. A agenda **atualiza sozinha** quando uma
   cliente agenda pela página.
-- **Novo agendamento**: para clientes que marcam pelo WhatsApp ou telefone. O app
+- **Novo agendamento**: para clientes que marcam pelo WhatsApp ou telefone. O site
   não deixa dois atendimentos no mesmo horário.
 - **Arrastar e soltar** um atendimento muda o horário (a cliente é avisada por e-mail).
 - Clique no atendimento para **concluir**, marcar **falta** ou **cancelar** (com ou sem estorno do sinal).
@@ -78,5 +78,5 @@ remarcação, cancelamento e lembretes), com status de envio.
 ## Dicas
 
 - Divulgue o link da página inicial na **bio do Instagram** e no **site**.
-- O painel funciona no celular; dá para **instalar como app** (Adicionar à tela inicial).
+- O painel funciona no celular e no computador, direto no navegador.
 - Tema claro/escuro e idioma no rodapé do menu.

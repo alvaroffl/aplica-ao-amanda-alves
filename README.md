@@ -1,6 +1,6 @@
-# Amanda Alves | Estética Avançada — app de agendamento
+# Amanda Alves | Estética Avançada — site com agendamento online
 
-App exclusivo da clínica **Amanda Alves | Estética Avançada** (micropigmentação e estética avançada), com a logo, as cores e as fontes do [site oficial](https://www.amandaalvespmu.com.br). A cliente agenda **em poucos toques pelo celular, sem criar conta**, paga o **sinal via Pix ou cartão**, recebe **lembretes por e-mail e WhatsApp**, e a agenda **nunca tem duas clientes no mesmo horário**: a garantia está no banco de dados. A Amanda e a equipe usam o painel em `/painel`.
+Site da clínica **Amanda Alves | Estética Avançada** (micropigmentação e estética avançada), com a logo, as cores e as fontes do [site oficial](https://www.amandaalvespmu.com.br). O site tem as páginas **Início, A clínica, Procedimentos, O espaço e Contato**, com menu, rodapé e SEO, e a página **Agendar** (`/agendar`), onde a cliente agenda **pelo computador ou celular, sem criar conta**, paga o **sinal via Pix ou cartão**, recebe **lembretes por e-mail e WhatsApp**, e a agenda **nunca tem duas clientes no mesmo horário**: a garantia está no banco de dados. A Amanda e a equipe usam o painel em `/painel`.
 
 > A base técnica nasceu como plataforma de agendamento ("Agendaê") e continua com o modelo de dados multi-negócio; a interface agora é de uma clínica só (sem cadastro de novos negócios).
 > Pesquisa de mercado: [`docs/PESQUISA.md`](docs/PESQUISA.md) · Escopo MVP/V2/V3: [`docs/ESCOPO.md`](docs/ESCOPO.md) · Banco: [`docs/BANCO.md`](docs/BANCO.md)
@@ -40,7 +40,22 @@ App exclusivo da clínica **Amanda Alves | Estética Avançada** (micropigmenta�
 
 ## Funcionalidades
 
-### Cliente (página pública `/:slug`)
+### Site (páginas públicas)
+
+| Página        | Endereço         | Conteúdo                                                                         |
+| ------------- | ---------------- | -------------------------------------------------------------------------------- |
+| Início        | `/`              | Recepção (hero), resumo da clínica, procedimentos, espaço, depoimentos e contato |
+| A clínica     | `/a-clinica`     | Quem é Amanda Alves, missão, números e diferenciais                              |
+| Procedimentos | `/procedimentos` | Cada família de procedimentos com destaques e botão de agendar                   |
+| O espaço      | `/o-espaco`      | Galeria de fotos do salão                                                        |
+| Contato       | `/contato`       | WhatsApp, e-mail, Instagram e horário de atendimento                             |
+| Agendar       | `/agendar`       | Fluxo de agendamento (o antigo `/amanda-alves` continua funcionando)             |
+
+- Cabeçalho com menu (painel lateral no celular), rodapé com páginas, contatos e horários, e trilha de navegação nas páginas internas.
+- SEO: título e descrição por página, endereço canônico, `sitemap.xml` gerado no build (com `VITE_SITE_URL`), `robots.txt` e dados estruturados (`BeautySalon`) para o Google.
+- Não é mais um app instalável (PWA): o site remove o service worker deixado por versões anteriores.
+
+### Cliente (agendamento `/agendar`)
 
 - Fluxo em **até 4 passos**: serviço → profissional (ou **"qualquer profissional"**) → data e horário → dados. O passo de profissional é pulado quando só uma pessoa faz o serviço. O estado fica na URL, então o "voltar" do navegador funciona e o link pode ser compartilhado.
 - **Sem cadastro**: nome, e-mail e WhatsApp, com **consentimento LGPD** registrado.
@@ -48,7 +63,7 @@ App exclusivo da clínica **Amanda Alves | Estética Avançada** (micropigmenta�
 - **Sinal opcional por serviço**: Pix (QR e copia e cola) ou cartão (Checkout Pro do Mercado Pago). A pré-reserva expira e o horário é liberado se não houver pagamento.
 - Confirmação com **Google Agenda**, **.ics** e **compartilhar no WhatsApp**.
 - **Link seguro** `/r/:token` para ver, **reagendar** ou **cancelar** dentro da política (com estorno automático do sinal no prazo), **baixar os próprios dados** e **pedir exclusão** (LGPD).
-- PWA instalável, modo claro e escuro, pt-BR e en.
+- Modo claro e escuro, pt-BR e en.
 
 ### Negócio (painel `/painel`)
 
@@ -85,7 +100,7 @@ pnpm dev                      # http://localhost:5173
 
 | O quê                                               | Onde                                                           |
 | --------------------------------------------------- | -------------------------------------------------------------- |
-| Página da clínica (demonstração)                    | http://localhost:5173/amanda-alves                             |
+| Site da clínica (demonstração)                      | http://localhost:5173 (agendar: /agendar)                      |
 | Painel (login de demonstração)                      | http://localhost:5173/entrar: **amanda@demo.test / demo12345** |
 | E-mails enviados (confirmação, lembretes, convites) | http://127.0.0.1:54324 (Mailpit)                               |
 | Supabase API                                        | http://127.0.0.1:54321                                         |
@@ -100,9 +115,8 @@ Com `VITE_SUPABASE_URL=/supabase` (padrão do `.env.example`), o navegador fala 
 
 1. Deixe o celular e o computador na mesma rede Wi-Fi.
 2. Rode `pnpm dev --host`. O Vite mostra o endereço de rede, por exemplo `http://192.168.0.10:5173`.
-3. No celular, abra `http://192.168.0.10:5173/amanda-alves` (troque pelo endereço que apareceu).
+3. No celular, abra `http://192.168.0.10:5173` (troque pelo endereço que apareceu).
 
-- Instalar como app (PWA) e o modo offline exigem HTTPS. Pela rede local o site funciona normalmente, mas sem essas duas coisas.
 - Endereços IP são aceitos por padrão. Para acessar por um nome de host (túnel ou pré-visualização remota), rode com `DEV_ALLOW_ANY_HOST=1`. Isso desliga a proteção contra _DNS rebinding_ do Vite, então use só em rede confiável.
 
 ### GitHub Codespaces (sem instalar nada, até pelo celular)
@@ -111,9 +125,9 @@ O repositório traz um [`.devcontainer`](.devcontainer) que instala tudo e sobe 
 
 1. Em [github.com/codespaces](https://github.com/codespaces), clique em **New codespace**, escolha este repositório e a branch, e crie.
 2. Espere a preparação terminar. Na primeira vez leva de 5 a 10 minutos, porque baixa as imagens do Supabase.
-3. Abra a aba **Ports**, clique no globo da porta **5173 (Amanda Alves)** e acrescente `/amanda-alves` ao endereço. O endereço também aparece no fim do log de inicialização.
+3. Abra a aba **Ports**, clique no globo da porta **5173 (Amanda Alves)** e abra o endereço. O endereço também aparece no fim do log de inicialização.
 
-O link `https://…-5173.app.github.dev` começa **privado**: só abre no navegador logado no GitHub e aberto pelo próprio Codespaces. Em outro navegador ou no celular aparece **HTTP 401**. Para mostrar o app (por exemplo, à Amanda), na aba **Ports**, clique com o botão direito na porta 5173 → **Port Visibility → Public**; depois da apresentação, volte para **Private**. Logs: `/tmp/agendae-web.log` e `/tmp/agendae-functions.log`.
+O link `https://…-5173.app.github.dev` começa **privado**: só abre no navegador logado no GitHub e aberto pelo próprio Codespaces. Em outro navegador ou no celular aparece **HTTP 401**. Para mostrar o site (por exemplo, à Amanda), na aba **Ports**, clique com o botão direito na porta 5173 → **Port Visibility → Public**; depois da apresentação, volte para **Private**. Logs: `/tmp/agendae-web.log` e `/tmp/agendae-functions.log`.
 
 Se o link não abrir (HTTP 401 ou página fora do ar): (1) confira na aba **Ports** se a porta 5173 está **Public** e se a coluna "Running Process" mostra o site; (2) no terminal do codespace rode `git pull && bash .devcontainer/start.sh`, que religa o que estiver parado e mostra o estado de cada parte; (3) abra o link numa **janela anônima** do navegador.
 
@@ -136,8 +150,8 @@ Se o link não abrir (HTTP 401 ou página fora do ar): (1) confira na aba **Port
 
 ```mermaid
 flowchart LR
-  subgraph Cliente["Navegador (PWA React)"]
-    P[Página pública<br/>/:slug, /r/:token]
+  subgraph Cliente["Navegador (site React)"]
+    P[Site<br/>/, /agendar, /r/:token]
     A[Painel<br/>/painel]
   end
 
@@ -348,7 +362,9 @@ Cada _push_ na `main` aplica as migrations, publica as Edge Functions, o front-e
 
 ```
 apps/web/                 Front-end (Vite + React + TS + Tailwind + shadcn/ui)
-  src/features/public/    Página de reserva (4 passos)
+  src/pages/              Páginas do site (início, clínica, procedimentos, espaço, contato)
+  src/components/site/    Cabeçalho, rodapé, abertura das páginas e seções do site
+  src/features/public/    Página de agendamento (4 passos)
   src/features/manage/    Link seguro: confirmação, Pix, reagendar, cancelar, LGPD
   src/features/panel/     Painel: agenda, serviços, equipe, disponibilidade, clientes, relatórios…
   src/components/ui/      Componentes no padrão shadcn/ui (Radix)

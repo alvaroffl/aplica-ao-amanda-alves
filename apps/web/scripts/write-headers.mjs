@@ -1,4 +1,5 @@
-// Gera dist/_headers (Cloudflare Pages) com CSP apontando para o Supabase do ambiente.
+// Gera dist/_headers (Cloudflare Pages) com CSP apontando para o Supabase do ambiente,
+// e o sitemap.xml do site (páginas públicas) a partir de VITE_SITE_URL.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -28,12 +29,29 @@ const headers = `/*
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
-
-/sw.js
-  Cache-Control: no-cache
 `;
 
 const dist = path.resolve(import.meta.dirname, '..', 'dist');
 fs.writeFileSync(path.join(dist, '_headers'), headers);
 fs.writeFileSync(path.join(dist, '_redirects'), '/*  /index.html  200\n');
-console.log('dist/_headers e dist/_redirects gerados');
+
+// Páginas públicas do site (mesmas rotas de src/app/router.tsx)
+const SITE_PAGES = [
+  '/',
+  '/a-clinica',
+  '/procedimentos',
+  '/o-espaco',
+  '/contato',
+  '/agendar',
+  '/privacidade',
+];
+const siteUrl = (process.env.VITE_SITE_URL || '').replace(/\/$/, '');
+if (siteUrl) {
+  const urls = SITE_PAGES.map((p) => `  <url><loc>${siteUrl}${p}</loc></url>`).join('\n');
+  fs.writeFileSync(
+    path.join(dist, 'sitemap.xml'),
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+  );
+  fs.appendFileSync(path.join(dist, 'robots.txt'), `\nSitemap: ${siteUrl}/sitemap.xml\n`);
+}
+console.log(`dist/_headers e dist/_redirects gerados${siteUrl ? ' (+ sitemap.xml)' : ''}`);

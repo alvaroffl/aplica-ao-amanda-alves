@@ -6,9 +6,9 @@ Minimalista, elegante, acolhedor e sofisticado. O foco é **naturalidade e
 autoestima**: muito espaço em branco, fotos do espaço e dos procedimentos e o
 símbolo decorativo **✦**.
 
-No app: fundo marfim, títulos em Playfair Display, rótulos em caixa alta
+No site: fundo marfim, títulos em Playfair Display, rótulos em caixa alta
 espaçados e o ✦ como separador, como no site — e, desde a versão "recepção",
-os **materiais do salão** (ver abaixo): ao abrir o app, a cliente deve sentir
+os **materiais do salão** (ver abaixo): ao abrir o site, a cliente deve sentir
 que acabou de entrar no espaço. Luxo discreto: rosa e dourado são **acentos**
 sobre uma base branca e limpa, com muito respiro.
 
@@ -22,9 +22,9 @@ Acolhedor, delicado, premium e sem exageros.
   Use “resultado natural”, “de acordo com a avaliação”, “duração média”.
 - Valores e prazos sempre claros (sinal, restante, prazos da política).
 
-Chamadas usadas no site — use as mesmas no app:
+Chamadas usadas no site — use as mesmas no novo site:
 
-| Chamada | Onde no app |
+| Chamada | Onde no site |
 | --- | --- |
 | “Agendar Agora” | Link do Instagram/site para `/amanda-alves` |
 | “Agendar Avaliação Gratuita” | Serviço “Avaliação gratuita” (primeiro da lista) |
@@ -38,7 +38,7 @@ cerejeira, o espelho em arco e o capim-dos-pampas) definem a linguagem visual.
 Elas aparecem na galeria "O espaço" em
 `apps/web/public/brand/espaco/` (AVIF/WebP em 480, 800 e 1125 px).
 
-| Elemento do salão | Tradução no app | Onde |
+| Elemento do salão | Tradução no site | Onde |
 | --- | --- | --- |
 | Mármore branco com veios dourados | Textura procedural leve (5–11 KB, AVIF/WebP) com veios que "se desenham" e parallax sutil | Hero, Procedimentos, faixa do agendamento |
 | Mármore escuro | Versão preta com veios dourados | Seção "Agende", cartão da avaliação |
@@ -79,7 +79,7 @@ escuro (8,4:1). Regra: **ouro claro só como decoração ou sobre fundo escuro**
 | Texto | **Outfit** | Mesma do site |
 | Rótulos | Outfit em caixa alta, espaçamento largo | Classe `.eyebrow` (“ESTÉTICA AVANÇADA ✦ NATURALIDADE”) |
 
-Licença SIL OFL, servidas pelo próprio app (`@fontsource-variable/*`), com
+Licença SIL OFL, servidas pelo próprio site (`@fontsource-variable/*`), com
 preload das versões latinas.
 
 ## Componentes da marca **[técnico]**
@@ -113,10 +113,10 @@ Em `apps/web/src/components/brand/` e `components/motion/`:
 
 ## Logo e imagens
 
-- **Logo do app:** a logo oficial do site (`apps/web/public/brand/logo-amanda-alves.webp`),
-  pintada em ouro pelo app; aparece na página inicial, no login e nos e-mails.
-- **Monograma “A”** (favicon do site): ícone do app instalável (PWA), favicon e
-  cabeçalhos (`public/brand/monograma.webp`, `pwa-*.png`, `apple-touch-icon.png`).
+- **Logo do site:** a logo oficial do site (`apps/web/public/brand/logo-amanda-alves.webp`),
+  pintada em ouro pelo site; aparece na página inicial, no login e nos e-mails.
+- **Monograma “A”** (favicon do site): favicon e
+  cabeçalhos (`public/brand/monograma.webp`, `apple-touch-icon.png`).
 - Para trocar por uma versão vetorial, substitua esses arquivos mantendo os nomes.
 - **Fotos do espaço:** as três enviadas pela clínica, na galeria "O espaço" e
   em molduras de arco. Fotos de procedimentos e da Amanda continuam pendentes

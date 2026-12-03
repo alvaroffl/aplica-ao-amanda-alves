@@ -8,7 +8,7 @@ no celular, o painel da Amanda e o que falta decidir para o lançamento.
 
 ## Antes de começar (checklist)
 
-- [ ] App no ar, de um destes jeitos:
+- [ ] Site no ar, de um destes jeitos:
   - **Codespaces** (link no README, seção “GitHub Codespaces”), com a porta 5173
     marcada como **Public** para abrir no celular da Amanda;
   - ou no computador: `pnpm db:start`, `pnpm functions:serve`, `pnpm dev --host`.
@@ -22,8 +22,8 @@ no celular, o painel da Amanda e o que falta decidir para o lançamento.
 1. No celular, abra a **página inicial**: logo, “Estética Avançada ✦ Naturalidade”,
    os procedimentos e o contato, com a identidade do site dela.
 2. Mostre o botão **“Falar com a Amanda”** (abre o WhatsApp da clínica).
-3. Comente: a cliente pode **instalar como app** (Adicionar à tela inicial), com o
-   ícone do “A” da marca.
+3. Abra o **menu** e passe pelas páginas do site: A clínica, Procedimentos,
+   O espaço e Contato. No computador, o mesmo site aparece com o menu no topo.
 
 ## 2. Avaliação gratuita (3 min)
 
@@ -51,7 +51,7 @@ cliente não pagar, ele volta a ficar livre sozinho.
 
 Escolha um protocolo, marque **Cartão**: “crédito em até 3x ou débito”. Em
 produção a cliente vai para a página segura do Mercado Pago; **nenhum dado de
-cartão passa pelo app**.
+cartão passa pelo site**.
 
 ## 5. O painel da Amanda (5 min)
 

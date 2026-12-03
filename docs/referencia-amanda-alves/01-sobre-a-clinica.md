@@ -23,14 +23,14 @@ Chamada do site: “Estética Avançada ✦ Naturalidade” · “Beleza elevada
 
 O site **não menciona** formação em biomedicina. Até a confirmação:
 
-- nenhum texto público do app cita biomedicina ou outra formação;
+- nenhum texto público do site cita biomedicina ou outra formação;
 - o perfil da profissional tem o campo opcional **“Formação / credenciais”**
   (`professionals.credentials`), vazio no seed. Ele só aparece na página de
   agendamento quando preenchido no painel (Equipe → editar profissional).
 
 ## Contatos
 
-| Canal | Valor | Uso no app |
+| Canal | Valor | Uso no site |
 | --- | --- | --- |
 | WhatsApp | (32) 98882-9364 (`+5532988829364`) | Botão “Falar com a Amanda” na página pública; telefone do negócio |
 | E-mail | contato@amandaalvespmu.com.br | E-mail de contato do negócio |
@@ -53,12 +53,12 @@ para serem revisados) e podem ser alterados em **Painel → Disponibilidade**.
 
 Início · A Clínica · Procedimentos · O Espaço (galeria) · Contato.
 
-Equivalência no app:
+Equivalência no novo site:
 
-| Site | App |
+| Site oficial | Novo site |
 | --- | --- |
-| Início, A Clínica, Procedimentos, Contato | Página inicial `/` (mesma estrutura e textos) |
-| Agendar Agora / Agendar Avaliação Gratuita | `/amanda-alves` e `/amanda-alves?servico=avaliacao` |
+| Início, A Clínica, Procedimentos, O Espaço, Contato | Páginas `/`, `/a-clinica`, `/procedimentos`, `/o-espaco`, `/contato` (mesma estrutura e textos) |
+| Agendar Agora / Agendar Avaliação Gratuita | `/agendar` e `/agendar?servico=avaliacao` |
 | O Espaço (galeria) | Aguarda autorização das fotos (ver `assets/README.md`) |
 
 Os dados de contato e os textos ficam em `apps/web/src/brand/clinic.ts` e nas

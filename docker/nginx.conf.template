@@ -20,12 +20,6 @@ server {
     try_files $uri =404;
   }
 
-  location = /sw.js {
-    include /etc/nginx/conf.d/security-headers.inc;
-    add_header Cache-Control "no-cache";
-    try_files $uri =404;
-  }
-
   location = /healthz {
     access_log off;
     default_type text/plain;

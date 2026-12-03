@@ -1,10 +1,12 @@
 import { useTranslation } from 'react-i18next';
+import { usePageMeta } from '@/lib/seo';
 import { PublicLayout } from '@/features/public/PublicLayout';
 import { CONSENT_VERSION } from '@agendae/shared/consent';
 
 /** Política de privacidade resumida (modelo — revise com assessoria jurídica). */
 export function PrivacyPage() {
   const { t } = useTranslation();
+  usePageMeta({ title: t('privacy.title') });
   const sections = ['data', 'purpose', 'sharing', 'retention', 'rights', 'security'] as const;
   return (
     <PublicLayout>
